@@ -1,0 +1,173 @@
+"use client";
+
+import React, { useRef } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Navigation, Pagination, Autoplay, EffectFade } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+import 'swiper/css/effect-fade';
+
+import { PiQuotes, PiArrowLeft, PiArrowRight, PiLinkedinLogo } from 'react-icons/pi';
+import PlaceholderImage from "../../../public/team/team_placeholder.jpg"; // Adjust path as per your project structure
+import Diweshimage from "../../../public/team/Divesh_risk_inn.jpeg";   // Adjust path as per your project structure
+
+const reviewsData = [
+    {
+        id: 'review1',
+        shortQuote: "Understands the evolving challenges professionals face and provides precise, relevant support.",
+        reviewText: "I've had the pleasure of interacting with Ripul Dutt and can confidently say he is a thorough professional who truly stands out in his approach. Ripul is quick to respond, works from the ground up, and ensures timely follow-ups on every query. What I appreciate most is his ability to share precise, relevant information while maintaining a humble and approachable demeanor. He understands the evolving challenges professionals face today, especially in navigating career development and course-related decisions. His proactive nature in sharing job opportunities, combined with his openness to feedback, makes him a valuable connection and a dependable resource. Anyone working with Ripul will appreciate his clarity, consistency, and commitment to supporting others. Highly recommended!",
+        authorName: 'Farhat Nasim',
+        authorTitle: 'Credit Risk Analyst',
+        authorAvatar: PlaceholderImage, // Using imported image object
+        linkedinProfileUrl: 'https://www.linkedin.com/in/san-b-282384313/',
+    },
+    {
+        id: 'review3',
+        shortQuote: "Risk Inn's potential for knowledge sharing and synergy is immense!",
+        reviewText: "Huge kudos to Ripul and his team for creating the revolutionary platform, RiskInn! This innovative platform is bridging gaps and connecting professionals across industries with risk management expertise, while also providing a unique space for those without a risk background to learn and grow. Risk Inn's potential for knowledge sharing and synergy is immense! I strongly encourage everyone to leverage this platform, share experiences, and tap into the collective expertise. Remember, no knowledge goes to waste – it will undoubtedly benefit you in countless ways, now and in the future! Once again, heartfelt thanks to Ripul and his team for crafting this groundbreaking platform. Your vision and dedication are truly appreciated!",
+        authorName: 'Vishal Maru',
+        authorTitle: 'Chartered Financial Analyst',
+        authorAvatar: PlaceholderImage, // Using imported image object
+        linkedinProfileUrl: '/',
+    },
+    {
+        id: 'review2',
+        shortQuote: "Expert mentors and real-world application meaningfully shaped my approach to finance.",
+        reviewText: "I’ve had the privilege of learning from the mentors of the IB certification  program, whose depth of expertise and clarity of thought have meaningfully shaped how I approach this field today. What truly sets this program apart is its emphasis on real-world application, strategic insight, and practicality, all of which are critical for anyone serious about advancing in finance. If you’re exploring structured upskilling or a transition within the domain, feel free to reach out. I’d be happy to offer a few insights or help you decide if this path aligns with your goals.",
+        authorName: '⁠Divesh Jethwa',
+        authorTitle: 'Investment Banking Consultant',
+        authorAvatar: Diweshimage, // Using imported image object
+        linkedinProfileUrl: 'https://www.linkedin.com/in/divesh-jethwa-frm-cfa-l1-05a541135/', // Example, replace if different
+    },
+];
+
+const InspiringJourneysSection = () => {
+    const swiperRef = useRef(null); 
+
+
+    return (
+        
+        <section className="py-16 lg:py-24 bg-gray-50 overflow-hidden w-full"> {/* Ensure w-full if not already */}
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+                {/* Section Header */}
+                <div className="mb-10 md:mb-16 text-center max-w-2xl mx-auto">
+                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
+                        Inspiring Journeys
+                    </h2>
+                    <p className="mt-3 text-base lg:text-lg text-gray-600">
+                        Hear from professionals who have transformed their careers with Risk Inn.
+                    </p>
+                </div>
+
+                {/* Reviews Carousel */}
+                <div className="relative max-w-3xl mx-auto group">
+                    <Swiper
+                        ref={swiperRef}
+                        modules={[Navigation, Pagination, Autoplay, EffectFade]}
+                        spaceBetween={30}
+                        slidesPerView={1}
+                        navigation={{
+                            nextEl: '.swiper-button-next-journeys',
+                            prevEl: '.swiper-button-prev-journeys',
+                        }}
+                        pagination={{
+                            el: '.swiper-pagination-journeys',
+                            clickable: true,
+                            bulletClass: 'swiper-pagination-bullet-journeys',
+                            bulletActiveClass: 'swiper-pagination-bullet-active-journeys',
+                        }}
+                        autoplay={{
+                            delay: 7000,
+                            disableOnInteraction: false,
+                            pauseOnMouseEnter: true,
+                        }}
+                        loop={reviewsData.length > 1} // Loop only if there's more than one slide
+                        effect="fade"
+                        fadeEffect={{ crossFade: true }}
+                        className="h-full w-full rounded-xl"
+                    >
+                        {reviewsData.map((review) => (
+                            <SwiperSlide key={review.id} className="p-1">
+                                <div className="bg-white rounded-xl shadow-xl border border-gray-200/70 p-6 md:p-10 flex flex-col items-center text-center min-h-[340px] md:min-h-[320px] justify-center"> {/* Adjusted min-height */}
+                                    <PiQuotes className="w-10 h-10 md:w-12 md:h-12 text-[#00906D]/30 mb-3 md:mb-4" />
+                                    <h3 className="text-lg md:text-xl font-semibold text-gray-800 mb-3 leading-snug md:leading-tight">
+                                        {review.shortQuote}
+                                    </h3>
+                                    <p className="text-sm text-gray-600 mb-6 leading-relaxed max-w-xl line-clamp-5 hover:line-clamp-none transition-all duration-300 ease-in-out"> {/* Added line-clamp */}
+                                        {review.reviewText}
+                                    </p>
+                                    <div className="flex items-center mt-auto"> {/* Added mt-auto to push to bottom if content is short */}
+                                        {review.authorAvatar && (
+                                            <div className="relative w-12 h-12 md:w-14 md:h-14 mr-3 md:mr-4"> {/* Added relative for Next Image fill */}
+                                                <Image
+                                                    src={review.authorAvatar} // This now uses the imported image object
+                                                    alt={review.authorName}
+                                                    layout="fill"
+                                                    objectFit="cover"
+                                                    className="rounded-full border-2 border-[#00906D]/30 shadow-sm"
+                                                    placeholder={typeof review.authorAvatar === 'string' ? undefined : "blur"} // Optional: blur placeholder for static imports
+                                                />
+                                            </div>
+                                        )}
+                                        <div>
+                                            <p className="font-semibold text-gray-900 text-sm md:text-base">{review.authorName}</p>
+                                            {review.linkedinProfileUrl ? (
+                                                <Link href={review.linkedinProfileUrl} legacyBehavior>
+                                                    <a target="_blank" rel="noopener noreferrer" className="text-xs text-[#0077B5] hover:text-[#005f8f] hover:underline flex items-center justify-center md:justify-start gap-1">
+                                                        <PiLinkedinLogo weight="fill" /> {review.authorTitle || 'View Profile'}
+                                                    </a>
+                                                </Link>
+                                            ) : (
+                                                <p className="text-xs text-gray-500">{review.authorTitle}</p>
+                                            )}
+                                        </div>
+                                    </div>
+                                </div>
+                            </SwiperSlide>
+                        ))}
+                    </Swiper>
+
+                    {/* Custom Navigation Buttons */}
+                    {reviewsData.length > 1 && ( // Show buttons only if multiple slides
+                        <>
+                            <div className="swiper-button-prev-journeys absolute top-1/2 left-0 sm:-left-8 z-10 -translate-y-1/2 p-2.5 bg-white/90 text-gray-700 rounded-full shadow-lg hover:bg-gray-100 hover:text-[#00906D] transition-all opacity-0 group-hover:opacity-100 cursor-pointer">
+                                <PiArrowLeft size={22} />
+                            </div>
+                            <div className="swiper-button-next-journeys absolute top-1/2 right-0 sm:-right-8 z-10 -translate-y-1/2 p-2.5 bg-white/90 text-gray-700 rounded-full shadow-lg hover:bg-gray-100 hover:text-[#00906D] transition-all opacity-0 group-hover:opacity-100 cursor-pointer">
+                                <PiArrowRight size={22} />
+                            </div>
+                        </>
+                    )}
+
+                    {/* Custom Pagination Container */}
+                    {reviewsData.length > 1 && ( // Show pagination only if multiple slides
+                         <div className="swiper-pagination-journeys text-center mt-10 flex justify-center gap-2.5"></div>
+                    )}
+                </div>
+            </div>
+            {/* Custom Swiper Pagination Styles */}
+            <style jsx global>{`
+                .swiper-pagination-bullet-journeys {
+                    width: 10px;
+                    height: 10px;
+                    background-color: #CBD5E1; /* gray-400 */
+                    opacity: 0.7;
+                    border-radius: 50%;
+                    transition: background-color 0.3s, transform 0.3s, opacity 0.3s;
+                    cursor: pointer;
+                }
+                .swiper-pagination-bullet-active-journeys {
+                    background-color: #00906D; /* RiskInn primary color */
+                    transform: scale(1.2);
+                    opacity: 1;
+                }
+            `}</style>
+        </section>
+    );
+};
+
+export default InspiringJourneysSection;

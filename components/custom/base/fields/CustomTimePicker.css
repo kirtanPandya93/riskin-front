@@ -1,0 +1,56 @@
+/* CustomTimePicker.css */
+
+/* Overall container */
+.custom-time-picker.react-time-picker {
+    display: inline-flex; /* Important for proper sizing */
+    align-items: center;
+    width: 100%; /* Takes full width */
+  }
+  
+  /* Style the input field */
+  .custom-time-picker .react-time-picker__inputGroup {
+    color: white;
+    background-color: transparent; /* Remove default background */
+    border: none; /* Remove default borders */
+    outline: none; /* Remove focus outline */
+    min-width: unset !important; /* Override min width */
+    width: 100%; /* crucial for responsiveness */
+  }
+  
+  /*remove wrapper*/
+  .custom-time-picker .react-time-picker__wrapper{
+    border: none;
+    width: 100%;
+  }
+  
+  /* Style the hour, minute, and AM/PM inputs inside the clock */
+  .react-time-picker__inputGroup__input,
+  .react-time-picker__inputGroup__amPm { /* Target amPm input specifically */
+      color: white;
+      font-size: 12px; /* Set font size to 12px */
+  }
+  
+  
+  /* Remove the native up/down arrows on number inputs (optional) */
+  .react-time-picker__inputGroup__input::-webkit-outer-spin-button,
+  .react-time-picker__inputGroup__input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .react-time-picker__inputGroup__input[type=number] {
+    -moz-appearance: textfield; /* Firefox */
+  }
+  
+  /* Style the clock (optional - if you want to further customize it) */
+  /* .react-time-picker__clock {
+      width: 250px !important;
+      height: 250px !important;
+  }
+  */
+  /*Remove the border*/
+  .react-time-picker__clock__face{
+      border: none !important;
+  }
+  .react-time-picker__inputGroup__divider, .react-time-picker__inputGroup__leadingZero{
+    font-size: 12px;
+  }
