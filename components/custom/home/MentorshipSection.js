@@ -41,13 +41,13 @@ const MentorshipSection = () => {
                     {/* Changed grid to flex, removed grid-cols-*, added flex-col md:flex-row */}
                     <div className="mentor-card flex flex-col md:flex-row items-center bg-[rgb(204,192,134)] rounded-lg shadow-xl overflow-hidden">
                         {/* Image Content - Add md:w-1/2, comes first in source */}
-                        <div className="relative w-full md:w-[20%] h-[450px] md:h-[350px] lg:h-[350px] order-1">
+                        <div className="relative w-full md:w-[20%] aspect-[3/4] md:aspect-auto md:h-[350px] lg:h-[350px] order-1">
                             <Image
                                 src={mentorImageUrl}
                                 alt="Ripul Dutt"
-                                layout="fill"
-                                objectFit="cover"
-                                objectPosition="top"
+                                fill
+                                sizes="(max-width: 768px) 100vw, 20vw"
+                                style={{ objectFit: 'cover', objectPosition: 'top center' }}
                             />
                         </div>
 
@@ -88,14 +88,13 @@ const MentorshipSection = () => {
                         </div>
 
                         {/* Image Content - Add md:w-1/2 */}
-                        <div className="relative w-full md:w-[20%] h-[450px] md:h-[350px] lg:h-[350px] md:order-2 order-1">
+                        <div className="relative w-full md:w-[20%] aspect-[3/4] md:aspect-auto md:h-[350px] lg:h-[350px] md:order-2 order-1">
                             <Image
                                 src={mentorImageUrl1}
                                 alt="Mentor Ganesh Nayak"
-                                layout="fill"
-                                objectFit="cover"
-                                objectPosition="top"
-                                className=""
+                                fill
+                                sizes="(max-width: 768px) 100vw, 20vw"
+                                style={{ objectFit: 'cover', objectPosition: 'top center' }}
                             />
                         </div>
                     </div>
@@ -104,13 +103,13 @@ const MentorshipSection = () => {
                     {/* Changed grid to flex, removed grid-cols-*, added flex-col md:flex-row */}
                     <div className="mentor-card flex flex-col md:flex-row items-center bg-gray-900 rounded-lg shadow-xl overflow-hidden">
                         {/* Image Content - Add md:w-1/2, comes first in source */}
-                        <div className="relative w-full md:w-[20%] h-[450px] md:h-[350px] lg:h-[350px] order-1">
+                        <div className="relative w-full md:w-[20%] aspect-[3/4] md:aspect-auto md:h-[350px] lg:h-[350px] order-1">
                             <Image
                                 src={mentorImageUrl2}
                                 alt="Mentor Sudhanshu Kanwar"
-                                layout="fill"
-                                objectFit="cover"
-                                objectPosition="top"
+                                fill
+                                sizes="(max-width: 768px) 100vw, 20vw"
+                                style={{ objectFit: 'cover', objectPosition: 'top center' }}
                             />
                         </div>
 
