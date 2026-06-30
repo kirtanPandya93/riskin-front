@@ -69,7 +69,7 @@ const TestimonialSection = ({ testimonials }) => {
         {/* Testimonial Carousel */}
         <div className="relative max-w-5xl mx-auto">
           {/* Main Testimonial Card */}
-          <div className="bg-white rounded-2xl shadow-xl p-8 md:p-12 relative overflow-hidden">
+          <div className="bg-white rounded-2xl shadow-xl p-6 sm:p-8 md:p-12 relative overflow-hidden">
             {/* Background Pattern */}
             <div className="absolute top-0 right-0 w-64 h-64 opacity-5">
               <PiQuotes className="w-full h-full text-[#00906D]" />
@@ -129,7 +129,7 @@ const TestimonialSection = ({ testimonials }) => {
 
               {/* Testimonial Text */}
               <div className="prose prose-lg max-w-none">
-                <p className="text-gray-700 leading-relaxed text-base md:text-lg line-clamp-6 md:line-clamp-none">
+                <p className="text-gray-700 leading-relaxed text-base md:text-lg">
                   {testimonials[currentIndex].userStatement}
                 </p>
               </div>

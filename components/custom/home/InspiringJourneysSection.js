@@ -92,12 +92,12 @@ const InspiringJourneysSection = () => {
                     >
                         {reviewsData.map((review) => (
                             <SwiperSlide key={review.id} className="p-1">
-                                <div className="bg-white rounded-xl shadow-xl border border-gray-200/70 p-6 md:p-10 flex flex-col items-center text-center min-h-[340px] md:min-h-[320px] justify-center"> {/* Adjusted min-height */}
+                                <div className="bg-white rounded-xl shadow-xl border border-gray-200/70 p-6 md:p-10 flex flex-col items-center text-center min-h-fit md:min-h-[320px] justify-center">
                                     <PiQuotes className="w-10 h-10 md:w-12 md:h-12 text-[#00906D]/30 mb-3 md:mb-4" />
                                     <h3 className="text-lg md:text-xl font-semibold text-gray-800 mb-3 leading-snug md:leading-tight">
                                         {review.shortQuote}
                                     </h3>
-                                    <p className="text-sm text-gray-600 mb-6 leading-relaxed max-w-xl line-clamp-5 hover:line-clamp-none transition-all duration-300 ease-in-out"> {/* Added line-clamp */}
+                                    <p className="text-sm text-gray-600 mb-6 leading-relaxed max-w-xl">
                                         {review.reviewText}
                                     </p>
                                     <div className="flex items-center mt-auto"> {/* Added mt-auto to push to bottom if content is short */}
